@@ -117,13 +117,21 @@
         }
 
         .f2 {
+            opacity: 0;
             font-family: 'four-sided', 'invisible-fallback';
             animation-name: showGlitch1;
         }
 
         .f3 {
+            opacity: 0;
             font-family: 'miltown', 'invisible-fallback';
             animation-name: showGlitch2;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            h1 span {
+                animation: none;
+            }
         }
     </style>
 </head>
