@@ -69,6 +69,15 @@
             font-display: swap;
         }
 
+        @font-face {
+            font-family: 'four-sided';
+            src: url('/4-Sided.woff2') format('woff2'),
+                 url('/4-Sided.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
         html, body {
             height: 100%;
             margin: 0;
@@ -88,5 +97,22 @@
 </head>
 <body>
     <h1>grym</h1>
+
+    <script>
+        const heading = document.querySelector('h1');
+
+        function triggerFontGlitch() {
+            setTimeout(() => {
+                heading.style.fontFamily = "'four-sided', monospace";
+
+                setTimeout(() => {
+                    heading.style.fontFamily = "'sixtyfour', monospace";
+                    triggerFontGlitch();
+                }, 350);
+            }, 3650);
+        }
+
+        triggerFontGlitch();
+    </script>
 </body>
 </html>
