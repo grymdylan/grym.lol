@@ -55,11 +55,20 @@
     -->    
     
 <head>
-    
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>grym</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <style>
+        @font-face {
+            font-family: 'sixtyfour';
+            src: url('/sixtyfour-latin-400-normal.woff2') format('woff2'),
+                 url('/sixtyfour-latin-400-normal.woff') format('woff');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+
         html, body {
             height: 100%;
             margin: 0;
@@ -69,33 +78,15 @@
             align-items: center;
         }
 
-        @font-face {
-  font-family: 'sixtyfour';
-  src: url('/sixtyfour-latin-400-normal.woff2') format('woff2'),
-       url('/sixtyfour-latin-400-normal.woff') format('woff');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}   
-        html, body {
-            height: 100%;
-            margin: 0;
-            background-color: black;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
         h1 {
             color: orangered;
-            font-family: sixtyfour;
+            font-family: 'sixtyfour', monospace;
             font-size: 1.5rem;
             text-align: center;
         }
-     </style>
-  
-    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    </style>
 </head>
 <body>
-     <h1>grym</h1>
+    <h1>grym</h1>
 </body>
 </html>
