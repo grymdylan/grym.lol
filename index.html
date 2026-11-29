@@ -25,30 +25,81 @@
             font-display: block;
         }
 
-        /* Guaranteed blank font using Adobe Blank data URI — never shows serif */
         @font-face {
             font-family: 'invisible-fallback';
             src: url('data:font/woff2;base64,d09GMgABAAAAAAGoAA0AAAAABAgAAAFZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYGYABkERAKgS6BcA0AATYCJAMQCAsABCAFhG0HMRsbB8g+Y2V0AAAAIwGSAAOACAEIAAA=') format('woff2');
         }
 
+        /* Base font holds steady, then slices briefly into the glitch */
         @keyframes showMain {
-            0%, 91.24% { opacity: 1; }
-            91.25%, 100% { opacity: 0; }
-        }
-
-        @keyframes showGlitch1 {
-            0%, 91.24%, 95.625%, 100% { opacity: 0; }
-            91.25%, 95.624% {
+            0%, 91.24% {
                 opacity: 1;
-                transform: translate(-3px, 1px) skewX(-6deg);
+                transform: none;
+                clip-path: none;
+            }
+            91.25%, 93.49% {
+                opacity: 0.45;
+                transform: translate(8px, -2px) skewX(18deg);
+                clip-path: inset(55% 0 0 0);
+            }
+            93.50%, 100% {
+                opacity: 0;
+                clip-path: none;
             }
         }
 
-        @keyframes showGlitch2 {
-            0%, 95.624% { opacity: 0; }
-            95.625%, 100% {
+        /* Glitch 1 (4-Sided): heavy tear, cyan/magenta split, scale surge */
+        @keyframes showGlitch1 {
+            0%, 91.24%, 95.625%, 100% {
+                opacity: 0;
+            }
+            91.25%, 93.49% {
                 opacity: 1;
-                transform: translate(3px, -1px) skewX(5deg);
+                color: #fff;
+                transform: translate(-12px, 3px) skewX(-24deg) scale(1.18, 0.85);
+                text-shadow: 5px 0 #0ff, -5px 0 #f0f;
+                clip-path: inset(0 0 38% 0);
+            }
+            93.50%, 95.624% {
+                opacity: 1;
+                color: orangered;
+                transform: translate(10px, -4px) skewX(16deg) scale(1.1);
+                text-shadow: -6px 2px #0ff, 6px -2px #ff0055;
+                clip-path: none;
+            }
+        }
+
+        /* Glitch 2 (miltown): violent snap in opposite direction + vertical stretch */
+        @keyframes showGlitch2 {
+            0%, 95.624% {
+                opacity: 0;
+            }
+            95.625%, 97.89% {
+                opacity: 1;
+                color: orangered;
+                transform: translate(14px, 3px) skewX(22deg) scale(0.92, 1.25);
+                text-shadow: -6px 0 #00f0ff, 6px 0 #fff;
+                clip-path: inset(22% 0 15% 0);
+            }
+            97.90%, 100% {
+                opacity: 1;
+                color: #fff;
+                transform: translate(-8px, -2px) skewX(-14deg) scale(1.08);
+                text-shadow: 4px -2px #ff0055, -4px 2px #00f0ff;
+                clip-path: none;
+            }
+        }
+
+        /* Subtle CRT scanline & screen flash during the 0.35s burst */
+        @keyframes screenSurge {
+            0%, 91.24%, 100% {
+                background-color: #000;
+            }
+            91.25%, 93.49% {
+                background-color: #110400;
+            }
+            95.625%, 97.89% {
+                background-color: #090909;
             }
         }
 
@@ -59,6 +110,7 @@
             display: grid;
             place-items: center;
             overflow: hidden;
+            animation: screenSurge 4s steps(1, end) infinite;
         }
 
         h1 {
