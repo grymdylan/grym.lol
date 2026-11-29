@@ -4,43 +4,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>grym</title>
-    <link rel="icon" href="favicon.ico">
-    <link rel="preload" href="sixtyfour-latin-400-normal.woff2" as="font" type="font/woff2">
-    <link rel="preload" href="4-sided.woff2" as="font" type="font/woff2">
-    <link rel="preload" href="miltown.woff2" as="font" type="font/woff2">
+    <link rel="icon" href="/favicon.ico">
     <style>
         @font-face {
             font-family: 'sixtyfour';
-            src: url('sixtyfour-latin-400-normal.woff2') format('woff2'),
-                 url('sixtyfour-latin-400-normal.woff') format('woff');
-            font-display: swap;
+            src: url('/sixtyfour-latin-400-normal.woff2') format('woff2'),
+                 url('/sixtyfour-latin-400-normal.woff') format('woff');
+            font-display: block;
         }
 
         @font-face {
             font-family: 'four-sided';
-            src: url('4-sided.woff2') format('woff2');
-            font-display: swap;
+            src: url('/4-sided.woff2') format('woff2');
+            font-display: block;
         }
 
         @font-face {
             font-family: 'miltown';
-            src: url('miltown.woff2') format('woff2');
-            font-display: swap;
+            src: url('/miltown.woff2') format('woff2');
+            font-display: block;
         }
 
-        @keyframes fontGlitch {
-            0%, 91.24% {
-                font-family: 'sixtyfour', monospace;
-                transform: translate(0, 0) skewX(0deg);
-            }
-            91.25%, 95.624% {
-                font-family: 'four-sided', monospace;
-                transform: translate(-3px, 1px) skewX(-6deg);
-            }
-            95.625%, 100% {
-                font-family: 'miltown', monospace;
-                transform: translate(3px, -1px) skewX(5deg);
-            }
+        @keyframes showMain {
+            0%, 91.24% { opacity: 1; }
+            91.25%, 100% { opacity: 0; }
+        }
+
+        @keyframes showGlitch1 {
+            0%, 91.24%, 95.625%, 100% { opacity: 0; }
+            91.25%, 95.624% { opacity: 1; transform: translate(-3px, 1px); }
+        }
+
+        @keyframes showGlitch2 {
+            0%, 95.624% { opacity: 0; }
+            95.625%, 100% { opacity: 1; transform: translate(3px, -1px); }
         }
 
         body {
@@ -55,13 +52,39 @@
         h1 {
             margin: 0;
             color: orangered;
-            font: 400 1.5rem/1 'sixtyfour', monospace;
-            text-align: center;
-            animation: fontGlitch 4s infinite;
+            font-size: 1.5rem;
+            font-weight: 400;
+            line-height: 1;
+            display: grid;
+            place-items: center;
+        }
+
+        h1 span {
+            grid-area: 1 / 1;
+            animation: 4s steps(1, end) infinite;
+        }
+
+        .f1 {
+            font-family: 'sixtyfour', monospace;
+            animation-name: showMain;
+        }
+
+        .f2 {
+            font-family: 'four-sided', monospace;
+            animation-name: showGlitch1;
+        }
+
+        .f3 {
+            font-family: 'miltown', monospace;
+            animation-name: showGlitch2;
         }
     </style>
 </head>
 <body>
-    <h1>grym</h1>
+    <h1>
+        <span class="f1">grym</span>
+        <span class="f2" aria-hidden="true">grym</span>
+        <span class="f3" aria-hidden="true">grym</span>
+    </h1>
 </body>
 </html>
