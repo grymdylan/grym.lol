@@ -4,28 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>grym</title>
-    <link rel="icon" href="/favicon.ico">
-    <link rel="preload" href="/sixtyfour-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/4-Sided.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/miltown.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="favicon.ico">
+    <link rel="preload" href="sixtyfour-latin-400-normal.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="4-sided.woff2" as="font" type="font/woff2">
+    <link rel="preload" href="miltown.woff2" as="font" type="font/woff2">
     <style>
         @font-face {
             font-family: 'sixtyfour';
-            src: url('/sixtyfour-latin-400-normal.woff2') format('woff2'),
-                 url('/sixtyfour-latin-400-normal.woff') format('woff');
-            font-display: block;
+            src: url('sixtyfour-latin-400-normal.woff2') format('woff2'),
+                 url('sixtyfour-latin-400-normal.woff') format('woff');
+            font-display: swap;
         }
 
         @font-face {
             font-family: 'four-sided';
-            src: url('/4-sided.woff2') format('woff2');
-            font-display: block;
+            src: url('4-sided.woff2') format('woff2');
+            font-display: swap;
         }
 
         @font-face {
             font-family: 'miltown';
-            src: url('/miltown.woff2') format('woff2');
-            font-display: block;
+            src: url('miltown.woff2') format('woff2');
+            font-display: swap;
         }
 
         @keyframes fontGlitch {
@@ -57,7 +57,7 @@
             color: orangered;
             font: 400 1.5rem/1 'sixtyfour', monospace;
             text-align: center;
-            animation: fontGlitch 4s steps(1, end) infinite;
+            animation: fontGlitch 4s infinite;
         }
     </style>
 </head>
