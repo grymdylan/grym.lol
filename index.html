@@ -53,14 +53,37 @@
                  █████████▒▓▓▓▒▒▒▒▒▒▓▓███████████▓▓███████▒▓▓████▓▓█████████████████████████░░▒█▒██                      
                                                                                                                          
     -->    
-    
 <head>
     <link rel="preload" href="/sixtyfour-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>grym</title>
     <style>
-        html, body {
+    @keyframes switchFont {
+      0%, 94.4% {
+          font-family: 'sixtyfour';
+  src: url('/sixtyfour-latin-400-normal.woff2') format('woff2'),
+       url('/sixtyfour-latin-400-normal.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+      }
+      94.5%, 100% {
+        font-family: "4-sided";
+  src: url('/4-Sided.woff2') format('woff2'),
+       url('/4-Sided.woff') format('woff');
+
+      }
+   }
+
+    .animated-text {
+      font-size: 2rem;
+      /* Run the 9-second cycle infinitely */
+      animation: switchFont 9s infinite;
+    }
+      
+      
+      html, body {
             height: 100%;
             margin: 0;
             background-color: black;
@@ -87,7 +110,6 @@
         }
         h1 {
             color: orangered;
-            font-family: sixtyfour;
             font-size: 1.5rem;
             text-align: center;
         }
