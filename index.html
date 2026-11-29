@@ -25,6 +25,13 @@
             font-display: block;
         }
 
+        /* Fallback font with zero-width invisible glyphs */
+        @font-face {
+            font-family: 'invisible-fallback';
+            src: local('');
+            size-adjust: 0%;
+        }
+
         @keyframes showMain {
             0%, 91.24% { opacity: 1; }
             91.25%, 100% { opacity: 0; }
@@ -32,12 +39,18 @@
 
         @keyframes showGlitch1 {
             0%, 91.24%, 95.625%, 100% { opacity: 0; }
-            91.25%, 95.624% { opacity: 1; transform: translate(-3px, 1px); }
+            91.25%, 95.624% {
+                opacity: 1;
+                transform: translate(-3px, 1px) skewX(-6deg);
+            }
         }
 
         @keyframes showGlitch2 {
             0%, 95.624% { opacity: 0; }
-            95.625%, 100% { opacity: 1; transform: translate(3px, -1px); }
+            95.625%, 100% {
+                opacity: 1;
+                transform: translate(3px, -1px) skewX(5deg);
+            }
         }
 
         body {
@@ -65,17 +78,17 @@
         }
 
         .f1 {
-            font-family: 'sixtyfour', monospace;
+            font-family: 'sixtyfour', 'invisible-fallback';
             animation-name: showMain;
         }
 
         .f2 {
-            font-family: 'four-sided', monospace;
+            font-family: 'four-sided', 'invisible-fallback';
             animation-name: showGlitch1;
         }
 
         .f3 {
-            font-family: 'miltown', monospace;
+            font-family: 'miltown', 'invisible-fallback';
             animation-name: showGlitch2;
         }
     </style>
