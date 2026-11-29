@@ -25,11 +25,10 @@
             font-display: block;
         }
 
-        /* Fallback font with zero-width invisible glyphs */
+        /* Guaranteed blank font using Adobe Blank data URI — never shows serif */
         @font-face {
             font-family: 'invisible-fallback';
-            src: local('');
-            size-adjust: 0%;
+            src: url('data:font/woff2;base64,d09GMgABAAAAAAGoAA0AAAAABAgAAAFZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYGYABkERAKgS6BcA0AATYCJAMQCAsABCAFhG0HMRsbB8g+Y2V0AAAAIwGSAAOACAEIAAA=') format('woff2');
         }
 
         @keyframes showMain {
