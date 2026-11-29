@@ -8,8 +8,7 @@
     <style>
         @font-face {
             font-family: 'sixtyfour';
-            src: url('/sixtyfour-latin-400-normal.woff2') format('woff2'),
-                 url('/sixtyfour-latin-400-normal.woff') format('woff');
+            src: url('/sixtyfour-latin-400-normal.woff2') format('woff2');
             font-display: block;
         }
 
@@ -30,56 +29,60 @@
             src: url('data:font/woff2;base64,d09GMgABAAAAAAGoAA0AAAAABAgAAAFZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYGYABkERAKgS6BcA0AATYCJAMQCAsABCAFhG0HMRsbB8g+Y2V0AAAAIwGSAAOACAEIAAA=') format('woff2');
         }
 
-        /* 0.35s glitch burst keyframes */
-        @keyframes burstMain {
-            0%, 49.99% {
+        @keyframes showMain {
+            0%, 91.24% {
+                opacity: 1;
+                transform: none;
+                clip-path: none;
+            }
+            91.25%, 95.624% {
                 opacity: 0.75;
                 transform: translate(14px, 3px) skewX(18deg) scale(1.15, 0.85);
                 clip-path: inset(58% 0 0 0);
             }
-            50%, 100% {
+            95.625%, 100% {
                 opacity: 0;
                 transform: none;
                 clip-path: none;
             }
         }
 
-        @keyframes burstGlitch1 {
-            0%, 16.66% {
+        @keyframes showGlitch1 {
+            0%, 91.24%, 95.625%, 100% {
+                opacity: 0;
+            }
+            91.25%, 92.70% {
                 opacity: 1;
                 transform: translate(-16px, -4px) skewX(-24deg) scale(1.45, 1.25);
                 clip-path: inset(0 0 42% 0);
             }
-            16.67%, 33.33% {
+            92.71%, 94.15% {
                 opacity: 0.25;
                 transform: translate(-6px, 2px) skewX(-12deg) scale(1.3);
                 clip-path: inset(12% 0 28% 0);
             }
-            33.34%, 49.99% {
+            94.16%, 95.624% {
                 opacity: 0.95;
                 transform: translate(-20px, -2px) skewX(-28deg) scale(1.5, 1.15);
                 clip-path: inset(0 0 46% 0);
             }
-            50%, 100% {
-                opacity: 0;
-            }
         }
 
-        @keyframes burstGlitch2 {
-            0%, 49.99% {
+        @keyframes showGlitch2 {
+            0%, 95.624% {
                 opacity: 0;
             }
-            50%, 66.66% {
+            95.625%, 97.10% {
                 opacity: 1;
                 transform: translate(18px, 4px) skewX(26deg) scale(0.85, 1.65);
                 clip-path: polygon(0 0, 100% 14%, 100% 82%, 0 100%);
             }
-            66.67%, 83.33% {
+            97.11%, 98.55% {
                 opacity: 0.2;
                 transform: translate(4px, -3px) skewX(10deg) scale(1.2, 1.4);
                 clip-path: inset(24% 0 18% 0);
             }
-            83.34%, 100% {
+            98.56%, 100% {
                 opacity: 0.95;
                 transform: translate(-14px, 2px) skewX(-20deg) scale(1.35, 1.55);
                 clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 84%);
@@ -98,43 +101,29 @@
         h1 {
             margin: 0;
             color: orangered;
-            font-size: 1.5rem;
-            font-weight: 400;
-            line-height: 1;
+            font: 400 1.5rem/1 'sixtyfour', 'invisible-fallback';
             display: grid;
             place-items: center;
         }
 
         h1 span {
             grid-area: 1 / 1;
+            will-change: transform, opacity;
+            animation: 4s steps(1, end) infinite;
         }
 
         .f1 {
-            font-family: 'sixtyfour', 'invisible-fallback';
-            opacity: 1;
+            animation-name: showMain;
         }
 
         .f2 {
             font-family: 'four-sided', 'invisible-fallback';
-            opacity: 0;
+            animation-name: showGlitch1;
         }
 
         .f3 {
             font-family: 'miltown', 'invisible-fallback';
-            opacity: 0;
-        }
-
-        /* Active 0.35s glitch state */
-        h1.glitching .f1 {
-            animation: burstMain 0.35s steps(1, end) forwards;
-        }
-
-        h1.glitching .f2 {
-            animation: burstGlitch1 0.35s steps(1, end) forwards;
-        }
-
-        h1.glitching .f3 {
-            animation: burstGlitch2 0.35s steps(1, end) forwards;
+            animation-name: showGlitch2;
         }
     </style>
 </head>
@@ -144,24 +133,5 @@
         <span class="f2" aria-hidden="true">grym</span>
         <span class="f3" aria-hidden="true">grym</span>
     </h1>
-
-    <script>
-        const h1 = document.querySelector('h1');
-        const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-        async function runLoop() {
-            while (true) {
-                // Total cycle: 2500ms to 5000ms. Subtract 350ms glitch = 2150ms to 4650ms idle wait.
-                const idleTime = 2150 + Math.random() * 2500;
-                await wait(idleTime);
-
-                h1.classList.add('glitching');
-                await wait(350);
-                h1.classList.remove('glitching');
-            }
-        }
-
-        runLoop();
-    </script>
 </body>
 </html>
